@@ -1,0 +1,165 @@
+/* ============================================================
+   base.css — Design tokens, reset, tipografia global
+   QuizPro v2.0
+============================================================ */
+
+/* ── GOOGLE FONTS (fallback se offline) ── */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap');
+
+/* ── CSS VARIABLES ── */
+:root {
+  /* Backgrounds */
+  --bg:        #0a0a0f;
+  --bg2:       #111118;
+  --bg3:       #16161f;
+  --card:      #1c1c28;
+  --card2:     #22222f;
+
+  /* Borders */
+  --border:    #2a2a3a;
+  --border2:   #3a3a50;
+
+  /* Brand */
+  --accent:    #7c5cfc;
+  --accent2:   #9d7fff;
+  --accent-bg: rgba(124, 92, 252, 0.12);
+
+  /* Semantic */
+  --gold:      #f5c842;
+  --gold2:     #ffd97a;
+  --danger:    #ff4f6d;
+  --danger2:   #ff7a8e;
+  --success:   #3dffa0;
+  --success2:  #7affc4;
+  --info:      #4fb3ff;
+
+  /* Text */
+  --text:      #e8e8f0;
+  --text2:     #9898b0;
+  --text3:     #5a5a72;
+
+  /* Typography */
+  --font-head: 'Syne', 'Georgia', serif;
+  --font-body: 'DM Sans', 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Spacing */
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  20px;
+
+  /* Shadows */
+  --shadow-sm:  0 2px 8px rgba(0,0,0,.3);
+  --shadow-md:  0 4px 20px rgba(0,0,0,.4);
+  --shadow-lg:  0 8px 40px rgba(0,0,0,.5);
+  --glow-accent: 0 0 40px rgba(124,92,252,.15);
+  --glow-gold:   0 0 40px rgba(245,200,66,.12);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── RESET ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background-color: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── HEADINGS ── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-head);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+/* ── LINKS ── */
+a { color: var(--accent2); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── CODE ── */
+code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  color: var(--accent2);
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+/* ── SELECTION ── */
+::selection { background: rgba(124, 92, 252, 0.3); color: var(--text); }
+
+/* ── FOCUS ── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── SCREEN SYSTEM ── */
+.screen {
+  display: none;
+  min-height: 100vh;
+  width: 100%;
+  flex-direction: column;
+}
+.screen.active { display: flex; }
+
+/* ── STARS BACKGROUND ── */
+.stars-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.stars-bg svg { width: 100%; height: 100%; }
+
+/* ── UTILITY CLASSES ── */
+.accent       { color: var(--accent2); }
+.text-muted   { color: var(--text2); }
+.text-danger  { color: var(--danger); }
+.text-success { color: var(--success); }
+.text-gold    { color: var(--gold); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── RESPONSIVE BASE ── */
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+}
